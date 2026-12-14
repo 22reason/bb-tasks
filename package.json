@@ -1,0 +1,101 @@
+{
+  "name": "bb-plugin-board-tasks",
+  "version": "0.1.0",
+  "keywords": [
+    "bb-plugin",
+    "tasks",
+    "inbox",
+    "orchestrator",
+    "kanban",
+    "open-board",
+    "agents"
+  ],
+  "type": "module",
+  "engines": {
+    "bb": ">=0.50",
+    "bbPluginSdk": ">=0.6.132"
+  },
+  "bb": {
+    "name": "bb Tasks",
+    "description": "See what waits on you across bb projects, what is blocked and what failed, and answer most of it in one click.",
+    "branding": {
+      "icon": "./icons/task.svg",
+      "experimental_icons": {
+        "inbox": "./icons/inbox.svg",
+        "task": "./icons/task.svg"
+      }
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx",
+    "skills": [
+      "skills"
+    ]
+  },
+  "bbMarketplace": {
+    "category": "tasks-and-workflows",
+    "secondaryCategories": ["thread-management"]
+  },
+  "dependencies": {
+    "@radix-ui/react-checkbox": "^1.4.1",
+    "@radix-ui/react-slot": "^1.5.0",
+    "react-virtuoso": "^4.18.23",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.132",
+    "@pierre/diffs": "~1.2.12",
+    "@playwright/test": "^1.65.1",
+    "@radix-ui/react-alert-dialog": "^1.2.1",
+    "@radix-ui/react-context-menu": "^2.4.1",
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@radix-ui/react-dropdown-menu": "^2.2.1",
+    "@radix-ui/react-hover-card": "^1.2.1",
+    "@radix-ui/react-menubar": "^1.2.1",
+    "@radix-ui/react-navigation-menu": "^1.4.1",
+    "@radix-ui/react-popover": "^1.3.1",
+    "@radix-ui/react-select": "^2.4.1",
+    "@radix-ui/react-tooltip": "^1.4.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "better-sqlite3": "^12.0.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cron-parser": "^5.5.0",
+    "dotenv": "17.4.2",
+    "dotenv-expand": "13.0.0",
+    "dotenv-expand10": "npm:dotenv-expand@10.0.0",
+    "dotenv16": "npm:dotenv@16.3.1",
+    "hono": "^4.11.9",
+    "jsdom": "^26.1.0",
+    "marked": "^16.4.2",
+    "re2js": "^2.10.0",
+    "sonner": "^1.7.4",
+    "tailwind-merge": "^3.7.0",
+    "typescript": "^5.7.0",
+    "vaul": "^1.1.2",
+    "vitest": "^3.2.7"
+  },
+  "description": "Tasks, inbox and orchestrator tree for bb: see what waits on you, what is blocked and what failed, and answer in one click.",
+  "license": "MIT",
+  "author": "22reason",
+  "scripts": {
+    "build": "bb plugin build",
+    "typecheck": "tsc -p tsconfig.json",
+    "typecheck:server": "tsc -p tsconfig.server.json",
+    "typecheck:app": "tsc -p tsconfig.app.json",
+    "test": "vitest run",
+    "test:app": "vitest run --project app",
+    "e2e": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/22reason/bb-tasks.git"
+  },
+  "homepage": "https://github.com/22reason/bb-tasks#readme",
+  "bugs": {
+    "url": "https://github.com/22reason/bb-tasks/issues"
+  }
+}

@@ -1,0 +1,193 @@
+{
+	"name": "bb.legacy-ask",
+	"version": 1,
+	"description": "An inbox item imported from the old bb Tasks store as it was filed. Only the migration writes it; the inbox/ rule refuses it for new items.",
+	"schema": {
+		"type": "object",
+		"additionalProperties": false,
+		"required": [
+			"kind",
+			"ask",
+			"why"
+		],
+		"properties": {
+			"kind": {
+				"enum": [
+					"decision",
+					"approval",
+					"action",
+					"secret",
+					"question",
+					"review",
+					"blocked",
+					"failed"
+				]
+			},
+			"ask": {
+				"type": "string",
+				"minLength": 1,
+				"maxLength": 4000
+			},
+			"why": {
+				"type": "string",
+				"maxLength": 4000
+			},
+			"options": {
+				"type": "array",
+				"maxItems": 32,
+				"items": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": [
+						"label"
+					],
+					"properties": {
+						"label": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 400
+						},
+						"detail": {
+							"type": "string",
+							"maxLength": 1000
+						}
+					}
+				}
+			},
+			"pick": {
+				"type": "integer",
+				"minimum": 0,
+				"maximum": 31
+			},
+			"steps": {
+				"type": "array",
+				"maxItems": 12,
+				"items": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": [
+						"do",
+						"where",
+						"check"
+					],
+					"properties": {
+						"do": {
+							"type": "string",
+							"maxLength": 500
+						},
+						"where": {
+							"type": "string",
+							"maxLength": 2000
+						},
+						"values": {
+							"type": "array",
+							"maxItems": 12,
+							"items": {
+								"type": "object",
+								"additionalProperties": false,
+								"required": [
+									"label",
+									"value"
+								],
+								"properties": {
+									"label": {
+										"type": "string",
+										"maxLength": 120
+									},
+									"value": {
+										"type": "string",
+										"maxLength": 2000
+									}
+								}
+							}
+						},
+						"command": {
+							"type": "string",
+							"maxLength": 4000
+						},
+						"check": {
+							"type": "string",
+							"maxLength": 500
+						}
+					}
+				}
+			},
+			"needsOutput": {
+				"type": "boolean"
+			},
+			"agentCanRun": {
+				"type": "boolean"
+			},
+			"evidence": {
+				"type": "array",
+				"maxItems": 60,
+				"items": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": [
+						"label"
+					],
+					"properties": {
+						"label": {
+							"type": "string",
+							"maxLength": 200
+						},
+						"detail": {
+							"type": "string",
+							"maxLength": 400
+						},
+						"url": {
+							"type": "string",
+							"maxLength": 2000
+						},
+						"thread": {
+							"type": "string",
+							"maxLength": 64
+						},
+						"path": {
+							"type": "string",
+							"maxLength": 2000
+						}
+					}
+				}
+			},
+			"secret": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [
+					"names"
+				],
+				"properties": {
+					"names": {
+						"type": "array",
+						"maxItems": 30,
+						"items": {
+							"type": "string",
+							"maxLength": 128
+						}
+					},
+					"writeEnv": {
+						"type": "string",
+						"maxLength": 2000
+					},
+					"purpose": {
+						"type": "string",
+						"maxLength": 2000
+					},
+					"thread": {
+						"type": "string",
+						"maxLength": 64
+					}
+				}
+			},
+			"source": {
+				"enum": [
+					"tool",
+					"cli",
+					"native",
+					"auto"
+				]
+			}
+		}
+	}
+}

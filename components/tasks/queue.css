@@ -1,0 +1,113 @@
+/* bb's dispatch queue (PER-5): chips on thread rows, the task page section and the history. */
+.obt-queue-chip {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+	padding: 0 6px;
+	border: 1px solid var(--obt-line);
+	border-radius: 4px;
+	color: var(--obt-text2);
+	font: 400 10px / 16px var(--obt-mono);
+	white-space: nowrap;
+}
+.obt-queue-dot {
+	width: 6px;
+	height: 6px;
+	flex: none;
+	border-radius: 50%;
+	background: var(--obt-text3, currentColor);
+}
+.obt-queue-host_full .obt-queue-dot {
+	background: var(--obt-bad);
+}
+.obt-queue-busy_turn .obt-queue-dot {
+	background: var(--obt-warn);
+}
+.obt-queue-chip.obt-queue-host_full {
+	border-color: color-mix(in srgb, var(--obt-bad) 45%, transparent);
+	color: var(--obt-bad);
+}
+.obt-queue-chip.obt-queue-busy_turn {
+	border-color: color-mix(in srgb, var(--obt-warn) 45%, transparent);
+	color: var(--obt-warn);
+}
+.obt-queue-age {
+	flex: none;
+	white-space: nowrap;
+	font-family: var(--obt-mono);
+	font-variant-numeric: tabular-nums;
+}
+.obt-queue-more {
+	opacity: 0.7;
+}
+.obt-queue-root {
+	display: inline-flex;
+	background: transparent;
+}
+.obt-queue-list,
+.obt-history-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 12px;
+}
+.obt-queue-wait {
+	padding: 6px 8px;
+	border: 1px solid var(--obt-line);
+	border-radius: var(--obt-rc);
+}
+.obt-queue-wait.obt-queue-host_full {
+	border-color: color-mix(in srgb, var(--obt-bad) 40%, var(--obt-line));
+}
+.obt-queue-wait.obt-queue-busy_turn {
+	border-color: color-mix(in srgb, var(--obt-warn) 40%, var(--obt-line));
+}
+.obt-queue-line {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.obt-queue-line strong {
+	font-weight: 600;
+}
+.obt-queue-grow {
+	flex: 1;
+}
+.obt-queue-meta {
+	margin-top: 2px;
+	overflow: hidden;
+	color: var(--obt-text2);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.obt-history-list li {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: baseline;
+	gap: 6px;
+}
+.obt-history-label {
+	padding: 0 6px;
+	border-radius: 4px;
+	background: var(--obt-bg);
+	font: 400 10px / 16px var(--obt-mono);
+}
+.obt-history-text {
+	overflow: hidden;
+	color: inherit;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+a.obt-history-text {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.obt-history-at {
+	color: var(--obt-text2);
+	font: 400 11px / 16px var(--obt-mono);
+	font-variant-numeric: tabular-nums;
+}

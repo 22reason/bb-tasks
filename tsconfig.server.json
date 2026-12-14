@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["server.ts", "shared", "server", "schemas/*.json", "tests"],
+  "exclude": ["node_modules", "dist"]
+}
