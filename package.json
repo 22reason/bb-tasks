@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-board-tasks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "keywords": [
     "bb-plugin",
     "tasks",
@@ -33,7 +33,9 @@
   },
   "bbMarketplace": {
     "category": "tasks-and-workflows",
-    "secondaryCategories": ["thread-management"]
+    "secondaryCategories": [
+      "thread-management"
+    ]
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.4.1",
